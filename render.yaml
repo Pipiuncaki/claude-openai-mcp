@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: claude-openai-mcp
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: MCP_ACCESS_TOKEN
+        generateValue: true
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-2.5-flare
